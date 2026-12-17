@@ -89,3 +89,11 @@ enum GripState { IDLE, CLOSING, HOLDING, OPENING };
 ## 아직 모르는 것 / 다음에
 - EmgChannel을 setup()/loop() 구조에 넣기 → Nano 검수(Blink) 후 MyoWare 테스트 스케치 뼈대로 진행
 - Arduino IDE 자세한 출력으로 실제 .ino.cpp 파일 열어 보기 (Nano·IDE 환경에서)
+
+## C++ 입문 2 — 생성자 · .h/.cpp 분리 · static (2026-12-17, sketches/cpp_basics2)
+- 파일 3개: .h = 메뉴판(선언), .cpp = 주방(정의), .ino = 손님(#include로 메뉴판만 보고 사용).
+- 클래스 = 붕어빵 틀, 객체 = 붕어빵. 생성자는 객체가 만들어질 때 한 번 실행된다.
+- 전역 객체는 setup() 전에 생성된다 → 실행 결과 첫 줄 `objects: 2`(예측 0 → 실제 2).
+- static 멤버(s_count)는 모든 객체가 공유하는 변수 1개. loop() 안 지역 객체는 매 바퀴 새로 생성 → count 3, 4, 5…로 증가(소멸자가 없어 줄지 않음). 값을 기억해야 하는 객체는 전역에 둔다.
+- Nano의 int는 16비트(−32768~32767). 10ms마다 +1이면 약 5분 반 뒤 오버플로 → 계속 커지는 수는 long/unsigned long(millis()와 같은 이유).
+- 타입은 최대값으로 고른다: 객체 수처럼 작게 머무는 값은 int(2바이트, RAM 절약), millis()처럼 계속 커지는 값은 unsigned long.
