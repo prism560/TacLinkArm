@@ -1,0 +1,4 @@
+# env_filter
+- 배선: 5V → FSR 402 → A0 → 10kΩ → GND(분압 위쪽은 Nano 5V, 부품은 Nano와 같은 +/- 레일 구간). 파일 3개 — `EnvFilter.h`(선언), `EnvFilter.cpp`(정의), `env_filter.ino`(비교)
+- 동작: 12-07 myoware_ma의 링버퍼 이동평균을 `EnvFilter` 클래스로 옮김(창 크기 N을 생성자로 받고 1~25로 자름, 정적 배열, 항상 ÷N). 같은 raw를 옛 코드(old)와 클래스(new)에 넣어 10ms마다 `raw,old,new,diff` 출력, 115200 baud
+- 결과(2026-12-22): diff 항상 0.00(예측 일치), `EnvFilter f(40)` → size 25(예측 40). 뗄 때 raw 0 이후 avg 0까지 약 9샘플(≈90ms, 12-07과 같음) — [올라갈 때](../../docs/img/2026-12-22/env_filter_rise.png) · [유지](../../docs/img/2026-12-22/env_filter_hold.png) · [내려올 때](../../docs/img/2026-12-22/env_filter_fall.png)
