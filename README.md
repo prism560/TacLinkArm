@@ -20,6 +20,7 @@
 * [DSP 기초 1: 샘플링·에일리어싱](notes/dsp_sampling.md)
 * [그리퍼 STL 선정](notes/gripper_stl.md)
 * [I2C 기초: 주소·풀업·스캐너](notes/i2c.md)
+* [포트폴리오: TacLinkArm V1 (작성 중)](docs/portfolio/tla.md)
 
 진행 상황: S1 12주차 완료 (2026-12-17)
 
@@ -30,3 +31,4 @@
 * 10주차: DSP 기초 1(샘플링·에일리어싱) 학습
 * 11주차: MyoWare 이동평균(N=10) 예측·실측 비교, 그리퍼 STL 선정(SG90 평행 그리퍼)과 수정 필요 여부 확인, I2C 스캐너로 DRV2605L(0x5A) 확인·INA219 무응답 발견
 * 12주차: INA219 SDA 재납땜·재스캔(0x40·0x5A, 브레드보드 전원 레일 분리 발견), 그리퍼 출력 준비(부품 6개 분할·슬라이스 2h6m·57g), C++ 입문 2(MovingAvg 클래스, .h/.cpp 분리·static), I2C 노트 정리
+* 12주차 이후: EnvFilter 클래스 스케치(env_filter)와 시리얼 플로터 캡처, 포트폴리오 페이지 초안
